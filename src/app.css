@@ -1,0 +1,44 @@
+@import 'tailwindcss';
+@plugin '@tailwindcss/typography';
+
+@theme {
+	--font-sans: 'Syne', system-ui, sans-serif;
+	--font-serif: 'Instrument Serif', Georgia, serif;
+	--color-void: #07060c;
+	--color-ink: #12101a;
+	--color-mist: #e8e6f2;
+	--color-glow-cyan: #2fe6ff;
+	--color-glow-magenta: #ff3cac;
+	--color-glow-amber: #ffc857;
+	--color-glow-lime: #c8ff4d;
+	--radius-blob: 2.4rem;
+}
+
+@layer base {
+	html {
+		scroll-behavior: smooth;
+		color-scheme: dark;
+	}
+
+	body {
+		@apply bg-void text-mist antialiased font-sans;
+		background-image:
+			radial-gradient(ellipse 120% 80% at 50% -20%, rgba(47, 230, 255, 0.12), transparent),
+			radial-gradient(ellipse 80% 50% at 100% 50%, rgba(255, 60, 172, 0.08), transparent),
+			radial-gradient(ellipse 60% 40% at 0% 80%, rgba(200, 255, 77, 0.06), transparent);
+		background-attachment: fixed;
+	}
+
+	::selection {
+		background: color-mix(in oklab, var(--color-glow-cyan) 45%, transparent);
+		color: var(--color-void);
+	}
+}
+
+@utility grain {
+	background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.055'/%3E%3C/svg%3E");
+}
+
+@utility text-balance {
+	text-wrap: balance;
+}
